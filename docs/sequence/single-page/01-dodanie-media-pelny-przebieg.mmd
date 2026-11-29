@@ -1,0 +1,56 @@
+sequenceDiagram
+    autonumber
+    actor U as Użytkownik
+    participant A as Aplikacja
+    participant L as Dane lokalne
+    participant S as SyncService
+    participant API as API
+    participant D as Dane serwera
+
+    rect rgb(239, 246, 255)
+        Note over U,L: Zapis lokalny
+        U->>A: Dodanie pliku
+        A->>L: saveLocalFile() i zapis Media
+        A->>L: queueEntityChange(CREATE)
+        L-->>A: Operacja zakończona
+    end
+
+    rect rgb(245, 243, 255)
+        Note over S,D: PUSH metadanych i plików
+        S->>L: getPendingChanges()
+        L-->>S: Paczka (maks. 20 zmian)
+        S->>API: POST /sync/initiate/{userId}
+        API->>D: Resolvery, sync_changes i COMMIT
+        D-->>API: Zatwierdzono
+        API-->>S: 200 OK
+
+        loop Media CREATE/UPDATE, gdy hasLaterEntityChange() = false
+            S->>L: getFullFile(filepath)
+            L-->>S: Blob pliku
+            S->>API: POST /sync/media/file/
+            API->>D: Walidacja i zapis {userId}/{path}
+            D-->>API: Plik zapisany
+            API-->>S: 200 OK
+        end
+
+        Note over L,S: Dopiero po powodzeniu całej paczki
+        loop Każdy wpis wysłanej paczki
+            S->>L: removeFromQueue(id)
+        end
+    end
+
+    rect rgb(240, 253, 244)
+        Note over S,D: Uzgodnienie stanu
+        S->>L: getPendingChanges()
+        L-->>S: Pozostałe zmiany
+        alt Kolejka zawiera zmiany
+            S->>S: Zakończenie bieżącego cyklu
+        else Kolejka jest pusta
+            S->>API: GET /sync/state/{userId}?device_id=...
+            API->>D: Aktualizacja lastSeen i pobranie stanu
+            D-->>API: Encje i tombstones
+            API-->>S: SyncState
+            S->>L: applySyncState()
+            L-->>S: Stan zaktualizowany
+        end
+    end

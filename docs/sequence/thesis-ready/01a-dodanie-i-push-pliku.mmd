@@ -1,0 +1,40 @@
+sequenceDiagram
+    autonumber
+    actor U as Użytkownik
+    participant A as Aplikacja
+    participant L as Dane lokalne
+    participant S as SyncService
+    participant API as API
+    participant B as Dane serwera
+
+    rect rgb(239, 246, 255)
+        Note over U,L: Zapis lokalny
+        U->>A: Dodanie pliku
+        A->>L: saveLocalFile() i zapis Media
+        A->>L: queueEntityChange<br/>(CREATE)
+        L-->>A: Operacja zakończona
+    end
+
+    rect rgb(245, 243, 255)
+        Note over S,B: PUSH metadanych i plików
+        S->>L: getPendingChanges()
+        L-->>S: Paczka (maks. 20 zmian)
+        S->>API: POST /sync/initiate/{userId}
+        API->>B: Resolvery, sync_changes i COMMIT
+        B-->>API: Zatwierdzono
+        API-->>S: 200 OK
+
+        loop Każdy plik najnowszej zmiany Media
+            S->>L: getFullFile(filepath)
+            L-->>S: Blob pliku
+            S->>API: POST /sync/media/file/
+            API->>B: Walidacja i zapis {userId}/{path}
+            B-->>API: Plik zapisany
+            API-->>S: 200 OK
+        end
+
+        Note over S,L: Dopiero po powodzeniu całej paczki
+        loop Każdy wpis wysłanej paczki
+            S->>L: removeFromQueue(id)
+        end
+    end

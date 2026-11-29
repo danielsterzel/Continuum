@@ -1,0 +1,41 @@
+sequenceDiagram
+    autonumber
+    actor U as Użytkownik
+    participant A as Aplikacja
+    participant L as Dane lokalne
+    participant S as SyncService
+    participant API as API
+    participant B as Serwer
+
+    rect rgb(239, 246, 255)
+        Note over U,L: Operacja lokalna
+        U->>A: Dodanie pliku
+        A->>L: Zapis pliku i encji Media
+        A->>L: Dodanie CREATE do kolejki
+        L-->>A: Operacja zakończona
+    end
+
+    rect rgb(245, 243, 255)
+        Note over S,B: Wysłanie zmian
+        S->>L: Pobierz paczkę zmian (maks. 20)
+        L-->>S: Oczekujące zmiany
+        S->>API: POST /sync/initiate (metadane)
+        API->>B: Zapis zmian w transakcji
+        B-->>API: COMMIT
+        API-->>S: 200 OK
+        S->>L: Odczyt pliku
+        L-->>S: Dane pliku
+        S->>API: POST /sync/media/file
+        API->>B: Zapis pliku
+        B-->>API: Zapisano
+        API-->>S: 200 OK
+        S->>L: Usuń wysłany wpis z kolejki
+    end
+
+    opt Kolejka jest pusta
+        S->>API: GET /sync/state
+        API->>B: Pobierz aktualny stan
+        B-->>API: Encje i tombstones
+        API-->>S: SyncState
+        S->>L: Zastosuj stan lokalnie
+    end

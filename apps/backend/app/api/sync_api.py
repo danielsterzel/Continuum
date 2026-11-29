@@ -1,9 +1,12 @@
+from datetime import datetime, timezone
 from typing import Annotated
 
+from sqlalchemy import select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.settings import settings
+from app.core.settings import BASE_DIR, settings
+from app.models import Device, SyncChange
 from app.repositories.device_repository import DeviceRepository
 from app.repositories.library_repository import LibraryRepository
 from app.repositories.media_progress_repository import MediaProgressRepository
@@ -27,6 +30,39 @@ router = APIRouter(prefix="/sync")
 
 MEDIA_ROOT = Path(settings.media_storage_dir)
 CHUNK_SIZE = 1024 * 1024
+LATENCY_LOG = BASE_DIR / "logs" / "sync_latency.csv"
+
+
+async def _log_sync_latency(
+    user_id: UUID, device_id: UUID, since: datetime, db: AsyncSession
+) -> None:
+    now = datetime.now(timezone.utc)
+    result = await db.execute(
+        select(SyncChange)
+        .join(Device, Device.id == SyncChange.device_id)
+        .where(
+            Device.user_id == user_id,
+            SyncChange.device_id != device_id,
+            SyncChange.created_at > since,
+        )
+    )
+    changes = result.scalars().all()
+    if not changes:
+        return
+
+    LATENCY_LOG.parent.mkdir(parents=True, exist_ok=True)
+    is_new = not LATENCY_LOG.exists()
+    with LATENCY_LOG.open("a") as log:
+        if is_new:
+            log.write(
+                "timestamp,source_device,target_device,entity_type,operation,latency_ms\n"
+            )
+        for change in changes:
+            latency_ms = (now - change.created_at).total_seconds() * 1000
+            log.write(
+                f"{now.isoformat()},{change.device_id},{device_id},"
+                f"{change.entity_type.value},{change.operation.value},{latency_ms:.1f}\n"
+            )
 
 
 def _parse_storage_path(path: str) -> tuple[UUID, str]:
@@ -92,6 +128,11 @@ async def get_sync_state(
     device_id: UUID | None = None,
 ):
     if device_id is not None:
+        device = await DeviceRepository(db).fetch_device_by_id_and_user_id(
+            device_id=device_id, user_id=user_id
+        )
+        if device is not None:
+            await _log_sync_latency(user_id, device_id, device.last_seen, db)
         await touch_device(user_id=user_id, device_id=device_id, db=db)
         await db.commit()
 

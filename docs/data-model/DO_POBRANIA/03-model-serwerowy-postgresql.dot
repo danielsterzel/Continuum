@@ -1,0 +1,57 @@
+digraph ContinuumPostgresModel {
+  graph [
+    label="CONTINUUM - SERWEROWY MODEL DANYCH POSTGRESQL",
+    labelloc=t,
+    labeljust=l,
+    fontname="Helvetica Bold",
+    fontsize=22,
+    bgcolor="#FFFFFF",
+    pad=0.25,
+    nodesep=0.46,
+    ranksep=0.68,
+    rankdir=TB,
+    splines=polyline,
+    newrank=true
+  ];
+
+  node [
+    shape=record,
+    style="rounded,filled",
+    fontname="Helvetica",
+    fontsize=9.5,
+    fontcolor="#111827",
+    color="#22C55E",
+    fillcolor="#F8FAFC",
+    penwidth=1.25,
+    margin="0.12,0.08"
+  ];
+
+  edge [
+    dir=none,
+    fontname="Helvetica",
+    fontsize=9,
+    color="#64748B",
+    fontcolor="#475569",
+    penwidth=1.15
+  ];
+
+  users [label="{users|id : UUID [PK]\lemail : VARCHAR(255) [UQ]\ldisplay_name : VARCHAR(100)\lpassword_hash : VARCHAR(255)\lcreated_at, updated_at : TIMESTAMPTZ\l}", fillcolor="#ECFDF5", color="#22C55E"];
+  devices [label="{devices|id : UUID [PK]\luser_id : UUID [FK]\lname : VARCHAR(50)\llast_seen : TIMESTAMPTZ\lcreated_at, updated_at : TIMESTAMPTZ\ldeleted_at : TIMESTAMPTZ?\lexpected_version : INTEGER\l}"];
+  libraries [label="{libraries|id : UUID [PK]\luser_id : UUID [FK]\lname : VARCHAR(100)\ldescription : TEXT?\licon_url : VARCHAR(512)?\lcreated_at, updated_at : TIMESTAMPTZ\ldeleted_at : TIMESTAMPTZ?\lexpected_version : INTEGER\lUQ(user_id, name)\l}"];
+  media [label="{media|id : UUID [PK]\llibrary_id : UUID [FK]\lfilename : VARCHAR(128)\lfilepath : VARCHAR(256)\lfile_size : BIGINT\lmedia_type : ENUM\lduration : INTERVAL?\lthumbnail_url : VARCHAR(256)?\lrating : INTEGER? [1..5]\lcreated_at, updated_at : TIMESTAMPTZ\ldeleted_at : TIMESTAMPTZ?\lexpected_version : INTEGER\l}"];
+  progress [label="{media_progresses|id : UUID [PK]\lmedia_id : UUID [FK, UQ]\lcurrent_position : INTERVAL?\llast_watched : TIMESTAMPTZ\llast_device_id : UUID? [FK]\lexpected_version : INTEGER\l}"];
+  notes [label="{notes|id : UUID [PK]\lmedia_id : UUID [FK]\ltitle : VARCHAR(50)\lcontent : VARCHAR(300)\ltimestamp : INTERVAL?\lcreated_at, updated_at : TIMESTAMPTZ\ldeleted_at : TIMESTAMPTZ?\lexpected_version : INTEGER\l}"];
+  changes [label="{sync_changes - DZIENNIK|id : UUID [PK]\ldevice_id : UUID [FK]\lentity_type : ENUM\lentity_id : UUID\loperation : ENUM\lversion : INTEGER\lpayload : JSONB?\lcreated_at : TIMESTAMPTZ\l}", fillcolor="#FEF3C7", color="#F59E0B"];
+
+  users -> devices [label="1:N, CASCADE"];
+  users -> libraries [label="1:N, CASCADE"];
+  libraries -> media [label="1:N, CASCADE"];
+  media -> progress [label="1:0..1, CASCADE"];
+  media -> notes [label="1:N, CASCADE"];
+  devices -> progress [label="1:N, SET NULL", style=dashed];
+  devices -> changes [label="1:N, CASCADE"];
+
+  { rank=same; devices; libraries; }
+  { rank=same; changes; media; }
+  { rank=same; progress; notes; }
+}

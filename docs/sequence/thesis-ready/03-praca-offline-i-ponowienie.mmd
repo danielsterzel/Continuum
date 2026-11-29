@@ -1,0 +1,38 @@
+sequenceDiagram
+    autonumber
+    participant S as SyncService
+    participant L as Dane lokalne
+    participant API as API
+    participant B as Serwer
+
+    S->>L: Pobierz paczkę zmian
+    L-->>S: Oczekujące zmiany
+
+    alt Brak połączenia lub błąd metadanych
+        S-xAPI: POST /sync/initiate
+        API--xS: Błąd sieciowy lub HTTP
+        Note over S,L: Wpisy pozostają w kolejce
+    else Metadane przyjęte
+        S->>API: POST /sync/initiate
+        API->>B: Zapis zmian w transakcji
+        B-->>API: COMMIT
+        API-->>S: 200 OK
+        S->>L: Odczyt pliku
+        L-->>S: Dane pliku
+        alt Wysłanie pliku powiodło się
+            S->>API: POST /sync/media/file
+            API->>B: Zapis pliku
+            B-->>API: Zapisano
+            API-->>S: 200 OK
+            S->>L: Usuń wpis z kolejki
+        else Brak pliku lub błąd wysyłania
+            S-xAPI: POST /sync/media/file
+            API--xS: Błąd
+            Note over S,L: Wpis pozostaje w kolejce
+        end
+    end
+
+    Note over S,B: Następny cykl synchronizacji
+    S->>L: Ponownie pobierz zmiany
+    L-->>S: Niewysłane wpisy
+    S->>API: Ponów POST /sync/initiate

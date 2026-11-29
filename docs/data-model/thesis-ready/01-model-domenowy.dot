@@ -1,0 +1,55 @@
+digraph ContinuumDomainModel {
+  graph [
+    label="CONTINUUM - LOGICZNY MODEL DOMENOWY",
+    labelloc=t,
+    labeljust=l,
+    fontname="Helvetica Bold",
+    fontsize=22,
+    bgcolor="#FFFFFF",
+    pad=0.25,
+    nodesep=0.55,
+    ranksep=0.8,
+    rankdir=TB,
+    splines=polyline,
+    newrank=true
+  ];
+
+  node [
+    shape=record,
+    style="rounded,filled",
+    fontname="Helvetica",
+    fontsize=11,
+    fontcolor="#111827",
+    color="#64748B",
+    fillcolor="#F8FAFC",
+    penwidth=1.4,
+    margin="0.16,0.11"
+  ];
+
+  edge [
+    dir=none,
+    fontname="Helvetica",
+    fontsize=10,
+    color="#475569",
+    fontcolor="#334155",
+    penwidth=1.3
+  ];
+
+  user [label="{Użytkownik|id\lemail\ldisplayName\lcreatedAt, updatedAt\l}", fillcolor="#ECFDF5", color="#22C55E"];
+  device [label="{Urządzenie|id\luserId\lname\llastSeen\lexpectedVersion\ldeletedAt\l}", fillcolor="#EFF6FF", color="#3B82F6"];
+  library [label="{Biblioteka|id\luserId\lname, description\liconUrl\lexpectedVersion\ldeletedAt\l}", fillcolor="#ECFEFF", color="#06B6D4"];
+  media [label="{Medium|id\llibraryId\lfilename, filepath, fileSize\lmediaType, duration\lthumbnailUrl, rating\lexpectedVersion\ldeletedAt\l}", fillcolor="#FFF7ED", color="#F97316"];
+  progress [label="{Postęp odtwarzania|id\lmediaId [unikalny]\lcurrentPosition\llastWatched\llastDeviceId?\lexpectedVersion\l}", fillcolor="#F5F3FF", color="#8B5CF6"];
+  note [label="{Notatka|id\lmediaId\ltitle, content\ltimestamp?\lexpectedVersion\ldeletedAt\l}", fillcolor="#FDF2F8", color="#EC4899"];
+
+  user -> device [label="1 : N"];
+  user -> library [label="1 : N"];
+  library -> media [label="1 : N"];
+  media -> progress [label="1 : 0..1"];
+  media -> note [label="1 : N"];
+  device -> progress [label="1 : N (ostatnie urządzenie)", style=dashed];
+
+  { rank=same; device; library; }
+  { rank=same; media; }
+  { rank=same; progress; note; }
+}

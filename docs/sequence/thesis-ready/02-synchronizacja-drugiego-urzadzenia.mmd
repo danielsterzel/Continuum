@@ -1,0 +1,48 @@
+sequenceDiagram
+    autonumber
+    actor U as Użytkownik
+    participant A as Aplikacja
+    participant L as Dane lokalne
+    participant S as SyncService
+    participant API as API
+    participant B as Serwer
+
+    rect rgb(239, 246, 255)
+        Note over U,B: Logowanie i rejestracja urządzenia
+        U->>A: Logowanie
+        A->>API: POST /user/login
+        API->>B: Weryfikacja danych
+        B-->>API: Dane użytkownika
+        API-->>A: Dane użytkownika
+        A->>L: Zapis użytkownika
+        opt Pierwsze uruchomienie
+            U->>A: Nazwa urządzenia
+            A->>L: Zapis Device i zmiany CREATE
+        end
+    end
+
+    rect rgb(245, 243, 255)
+        Note over S,B: Synchronizacja stanu
+        S->>L: Pobierz oczekujące zmiany
+        L-->>S: CREATE Device
+        S->>API: POST /sync/initiate
+        API->>B: Rejestracja urządzenia
+        B-->>API: COMMIT
+        API-->>S: 200 OK
+        S->>L: Usuń zmianę z kolejki
+        S->>API: GET /sync/state
+        API->>B: Pobierz pełny stan
+        B-->>API: Encje i tombstones
+        API-->>S: SyncState
+        S->>L: Upsert i usunięcie tombstones
+    end
+
+    loop Każdy brakujący plik lub ikona
+        S->>L: Sprawdź plik lokalny
+        L-->>S: Brak pliku
+        S->>API: GET /media_storage/{path}
+        API->>B: Odczyt pliku
+        B-->>API: Dane pliku
+        API-->>S: Dane pliku
+        S->>L: Zapis lokalny
+    end

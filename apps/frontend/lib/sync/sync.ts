@@ -107,21 +107,24 @@ async function postSyncChanges(
 export async function syncCycle(userId: string): Promise<void> {
   await batchAndSend(userId);
 
-  const remainingChanges = await getPendingChanges();
+  const remainingChanges = await getPendingChanges(userId);
 
   if (remainingChanges.length > 0) {
     return;
   }
 
   const db = await getDatabase();
-  const currentDevice = await new DeviceRepository(db).get();
+  const currentDevice = await new DeviceRepository(db).get(userId);
+  if (!currentDevice) {
+    throw new DeviceNotActiveError();
+  }
   const state = await fetchSyncState(userId, currentDevice?.id);
 
   await applySyncState(state, userId);
 }
 
 export async function batchAndSend(userId: string): Promise<void> {
-  const pendingChanges = await getPendingChanges();
+  const pendingChanges = await getPendingChanges(userId);
 
   if (pendingChanges.length === 0) {
     return;

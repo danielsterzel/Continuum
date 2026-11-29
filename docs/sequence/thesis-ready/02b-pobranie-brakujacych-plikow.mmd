@@ -1,0 +1,29 @@
+sequenceDiagram
+    autonumber
+    participant S as SyncService
+    participant L as Dane lokalne
+    participant API as API / StaticFiles
+    participant B as Magazyn serwerowy
+
+    Note over S,B: applyFileSync() po zapisaniu metadanych
+    loop Każda aktywna biblioteka z iconUrl
+        S->>API: GET /media_storage/{userId}/{iconUrl}
+        API->>B: Odczyt ikony
+        B-->>API: Bajty ikony
+        API-->>S: Bajty ikony
+        S->>L: saveLocalFile(icon)
+    end
+
+    loop Każda aktywna encja Media
+        S->>L: fileExistsLocally<br/>(filepath)
+        L-->>S: Wynik sprawdzenia
+        alt Brak pliku lokalnego
+            S->>API: GET /media_storage/{userId}/{filepath}
+            API->>B: Odczyt pliku
+            B-->>API: Bajty pliku
+            API-->>S: Bajty pliku
+            S->>L: saveLocalFile(media)
+        else Plik już istnieje
+            Note over S,L: Przejście do kolejnej encji
+        end
+    end

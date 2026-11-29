@@ -1,0 +1,32 @@
+sequenceDiagram
+    autonumber
+    participant S as SyncService
+    participant L as Dane lokalne
+    participant API as API
+
+    Note over S,API: Metadane paczki zostały przyjęte
+    S->>L: getFullFile(filepath)
+    alt Brak pliku lokalnego
+        L--xS: Brak pliku
+        Note over S,L: Wyjątek przed wysłaniem żądania
+    else Błąd uploadu
+        L-->>S: Blob pliku
+        S->>API: POST /sync/media/file/
+        API--xS: Błąd HTTP
+    end
+    Note over S,L: Cała paczka pozostaje w kolejce
+
+    Note over S,API: Automatyczny cykl po 30 sekundach
+    S->>L: getPendingChanges()
+    L-->>S: Ta sama niewysłana paczka
+    S->>API: POST /sync/initiate/{userId}
+    API-->>S: 200 OK - metadane już zapisane
+    S->>L: getFullFile(filepath)
+    L-->>S: Blob pliku
+    S->>API: POST /sync/media/file/
+    API-->>S: 200 OK
+
+    Note over S,L: Wszystkie uploady paczki zakończone
+    loop Każdy wpis paczki
+        S->>L: removeFromQueue(id)
+    end

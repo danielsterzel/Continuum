@@ -66,14 +66,11 @@ export default function Home() {
       router.replace("/setup_device");
       return;
     }
-    if (items.length > 0) {
-      return;
-    }
     async function getLibs(userId: string) {
       setItems(await getLibraries(userId));
     }
     getLibs(user.id);
-  }, [device, items.length, router, setItems, user]);
+  }, [device, router, setItems, user]);
 
   useEffect(() => {
     if (!user) return;
@@ -93,7 +90,7 @@ export default function Home() {
     return () => {
       cancelled = true;
     };
-  }, [items.length, user]);
+  }, [items, user]);
 
   useEffect(() => {
     if (!user) return;
@@ -139,7 +136,7 @@ export default function Home() {
       cancelled = true;
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
-  }, [user]);
+  }, [items, user]);
 
   const handleLastWatchedRatingChange = async (rating: number) => {
     if (!user || !device || !lastWatched || isLastWatchedRatingSaving) return;

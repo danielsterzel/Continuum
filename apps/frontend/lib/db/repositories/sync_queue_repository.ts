@@ -110,8 +110,17 @@ export class SyncQueueRepository {
     await persistDatabase();
   }
 
-  async getPendingChanges(): Promise<SyncChange[]> {
-    const res = await this.db.query(`SELECT * FROM sync_changes ORDER BY rowid ASC`);
+  async getPendingChanges(userId: string): Promise<SyncChange[]> {
+    const res = await this.db.query(
+      `
+      SELECT sync_changes.*
+      FROM sync_changes
+      JOIN devices ON devices.id = sync_changes.device_id
+      WHERE devices.user_id = ?
+      ORDER BY sync_changes.rowid ASC
+      `,
+      [userId],
+    );
     const rows = res.values ?? [];
 
     return rows.map((row) => ({

@@ -1,6 +1,8 @@
 "use client";
 
 import { useUser } from "@/app/context/UserContext";
+import { useDevice } from "@/app/context/DeviceContext";
+import { useLibrary } from "@/app/context/LibraryContext";
 import { deleteLocalUserAfterLogout } from "@/lib/db/services/user_service";
 import { LogOut } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -17,6 +19,8 @@ export function LogOutButton({closeMenu}: Readonly<LogOutButtonProps>)
     const [logoutToast, setLogoutToast] = useState(false);
 
     const {user, setUser} = useUser();
+    const {setDevice} = useDevice();
+    const {setItems} = useLibrary();
     const router = useRouter();
 
     useEffect(() => {
@@ -39,6 +43,8 @@ export function LogOutButton({closeMenu}: Readonly<LogOutButtonProps>)
             return;
         }
         closeMenu();
+        setDevice(null);
+        setItems([]);
         setUser(null);
         router.replace("/");
 

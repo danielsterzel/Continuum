@@ -1,0 +1,69 @@
+sequenceDiagram
+    autonumber
+    actor U as Użytkownik
+    participant A as Aplikacja
+    participant L as Dane lokalne
+    participant S as SyncService
+    participant API as API
+    participant D as Dane serwera
+
+    rect rgb(239, 246, 255)
+        Note over U,D: Logowanie i rejestracja urządzenia
+        U->>A: Logowanie
+        A->>API: POST /user/login
+        API->>D: Weryfikacja danych
+        D-->>API: Dane użytkownika
+        API-->>A: Dane użytkownika
+        A->>L: Zapis użytkownika
+
+        opt Pierwsze uruchomienie
+            U->>A: Nazwa urządzenia
+            A->>L: Zapis Device
+            A->>L: queueEntityChange(CREATE Device)
+        end
+    end
+
+    rect rgb(245, 243, 255)
+        Note over L,D: Wysłanie rejestracji i pobranie stanu
+        S->>L: getPendingChanges()
+        L-->>S: Paczka zmian
+        opt Paczka zawiera CREATE Device
+            S->>API: POST /sync/initiate/{userId}
+            API->>D: Rejestracja Device, sync_changes i COMMIT
+            D-->>API: Zatwierdzono
+            API-->>S: 200 OK
+            S->>L: removeFromQueue(id)
+        end
+
+        S->>L: getPendingChanges()
+        L-->>S: Kolejka pusta
+        S->>API: GET /sync/state/{userId}?device_id=...
+        API->>D: Aktualizacja lastSeen i pobranie stanu
+        D-->>API: Encje i tombstones
+        API-->>S: SyncState
+        S->>L: Upsert i obsługa deletedAt
+        L-->>S: Metadane zaktualizowane
+    end
+
+    rect rgb(240, 253, 244)
+        Note over L,D: Pobranie plików przez applyFileSync()
+        loop Aktywna biblioteka z iconUrl
+            S->>API: GET /media_storage/{userId}/{iconUrl}
+            API->>D: Odczyt ikony
+            D-->>S: Plik ikony
+            S->>L: saveLocalFile(icon, iconUrl)
+        end
+
+        loop Aktywne Media
+            S->>L: fileExistsLocally(filepath)
+            L-->>S: Wynik sprawdzenia
+            alt Brak pliku lokalnego
+                S->>API: GET /media_storage/{userId}/{filepath}
+                API->>D: Odczyt pliku
+                D-->>S: Plik Media
+                S->>L: saveLocalFile(file, filepath)
+            else Plik istnieje
+                S->>S: Następne Media
+            end
+        end
+    end

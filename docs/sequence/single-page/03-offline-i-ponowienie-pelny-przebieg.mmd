@@ -1,0 +1,49 @@
+sequenceDiagram
+    autonumber
+    participant S as SyncService
+    participant L as Dane lokalne
+    participant API as API
+    participant D as Dane serwera
+
+    S->>L: getPendingChanges()
+    L-->>S: Paczka (maks. 20 zmian)
+
+    alt Brak połączenia lub błąd metadanych
+        S-xAPI: POST /sync/initiate/{userId}
+        API--xS: Błąd sieciowy lub HTTP
+        Note over S,L: Paczka pozostaje w kolejce
+    else Metadane przyjęte
+        S->>API: POST /sync/initiate/{userId}
+        API->>D: Resolvery, sync_changes i COMMIT
+        D-->>API: Zatwierdzono
+        API-->>S: 200 OK
+
+        loop Najnowsza zmiana plikowa encji
+            S->>S: hasLaterEntityChange()
+            S->>L: getFullFile(filepath)
+            L-->>S: Blob pliku
+            alt Plik wysłany poprawnie
+                S->>API: POST pliku Media lub ikony
+                API->>D: Walidacja i zapis pliku
+                D-->>API: Plik zapisany
+                API-->>S: 200 OK
+            else Brak pliku lub błąd wysyłania
+                S-xAPI: POST pliku
+                API--xS: Błąd
+                Note over S,L: Cykl przerwany, paczka pozostaje
+            end
+        end
+
+        opt Wszystkie pliki paczki wysłane
+            loop Każdy wpis paczki
+                S->>L: removeFromQueue(id)
+            end
+        end
+    end
+
+    Note over S,D: Kolejny cykl synchronizacji
+    S->>L: getPendingChanges()
+    L-->>S: Niewysłane wpisy
+    S->>API: Ponowienie POST /sync/initiate/{userId}
+    API->>D: Duplikaty pominięte, nowe zmiany przetworzone
+    D-->>S: 200 OK

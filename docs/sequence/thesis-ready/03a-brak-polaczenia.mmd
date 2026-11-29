@@ -1,0 +1,20 @@
+sequenceDiagram
+    autonumber
+    participant S as SyncService
+    participant L as Dane lokalne
+    participant API as API
+
+    Note over S,API: Próba synchronizacji bez połączenia
+    S->>S: syncCycle()
+    S->>L: getPendingChanges()
+    L-->>S: Paczka (maks. 20 zmian)
+    S-xAPI: POST /sync/initiate/{userId}
+    API--xS: Błąd sieciowy lub HTTP
+    S->>S: Przerwanie cyklu z błędem
+    Note over S,L: Wpisy pozostają w kolejce
+
+    Note over S,API: Automatyczny cykl po 30 sekundach
+    S->>S: syncCycle()
+    S->>L: getPendingChanges()
+    L-->>S: Niewysłane wpisy
+    S->>API: Ponów POST /sync/initiate/{userId}

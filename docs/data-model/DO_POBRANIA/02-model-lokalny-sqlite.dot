@@ -1,0 +1,58 @@
+digraph ContinuumSQLiteModel {
+  graph [
+    label="CONTINUUM - LOKALNY MODEL DANYCH SQLITE",
+    labelloc=t,
+    labeljust=l,
+    fontname="Helvetica Bold",
+    fontsize=22,
+    bgcolor="#FFFFFF",
+    pad=0.25,
+    nodesep=0.42,
+    ranksep=0.62,
+    rankdir=TB,
+    splines=polyline,
+    newrank=true
+  ];
+
+  node [
+    shape=record,
+    style="rounded,filled",
+    fontname="Helvetica",
+    fontsize=9.5,
+    fontcolor="#111827",
+    color="#60A5FA",
+    fillcolor="#F8FAFC",
+    penwidth=1.25,
+    margin="0.12,0.08"
+  ];
+
+  edge [
+    dir=none,
+    fontname="Helvetica",
+    fontsize=9,
+    color="#64748B",
+    fontcolor="#475569",
+    penwidth=1.15
+  ];
+
+  users [label="{users|id : TEXT [PK]\lemail : TEXT [UQ]\ldisplay_name : TEXT\lcreated_at : TEXT\lupdated_at : TEXT\l}", fillcolor="#ECFDF5", color="#22C55E"];
+  local_user [label="{local_user|id : INTEGER [PK, zawsze 1]\luser_id : TEXT [FK, UQ]\l}", fillcolor="#FEF3C7", color="#F59E0B"];
+  devices [label="{devices|id : TEXT [PK]\luser_id : TEXT [FK]\lname : TEXT\llast_seen, updated_at : TEXT\ldeleted_at : TEXT?\lexpected_version : INTEGER\l}"];
+  libraries [label="{libraries|id : TEXT [PK]\luser_id : TEXT [FK]\lname : TEXT\ldescription, icon_url : TEXT?\lcreated_at, updated_at : TEXT\ldeleted_at : TEXT?\lexpected_version : INTEGER\lUQ(user_id, name)\l}"];
+  media [label="{media|id : TEXT [PK]\llibrary_id : TEXT [FK]\lfilename : TEXT\lfilepath : TEXT?\lfile_size : INTEGER\lmedia_type : TEXT\lduration, thumbnail_url : TEXT?\lrating : INTEGER? [1..5]\lcreated_at, updated_at : TEXT\ldeleted_at : TEXT?\lexpected_version : INTEGER\l}"];
+  progress [label="{media_progresses|id : TEXT [PK]\lmedia_id : TEXT [FK, UQ]\lcurrent_position : TEXT?\llast_watched : TEXT\llast_device_id : TEXT?\lexpected_version : INTEGER\l}"];
+  notes [label="{notes|id : TEXT [PK]\lmedia_id : TEXT [FK]\ltitle, content : TEXT\ltimestamp : TEXT?\lcreated_at, updated_at : TEXT\ldeleted_at : TEXT?\lexpected_version : INTEGER\l}"];
+  changes [label="{sync_changes - OUTBOX|id : TEXT [PK]\ldevice_id : TEXT [FK]\lentity_type : TEXT\lentity_id : TEXT\loperation : TEXT\lversion : INTEGER\lpayload : TEXT (JSON)\lcreated_at : TEXT\l}", fillcolor="#FEF3C7", color="#F59E0B"];
+
+  local_user -> users [label="1:1 aktywny użytkownik"];
+  users -> devices [label="1:N"];
+  users -> libraries [label="1:N"];
+  libraries -> media [label="1:N"];
+  media -> progress [label="1:0..1"];
+  media -> notes [label="1:N"];
+  devices -> changes [label="1:N"];
+
+  { rank=same; devices; libraries; }
+  { rank=same; changes; media; }
+  { rank=same; progress; notes; }
+}

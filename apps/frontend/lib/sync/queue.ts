@@ -17,11 +17,11 @@ export async function enqueueChange(syncEntity: SyncChange): Promise<void> {
   console.log("aded to queue object:", JSON.stringify(change));
 }
 
-export async function getPendingChanges(): Promise<SyncChange[]> {
+export async function getPendingChanges(userId: string): Promise<SyncChange[]> {
   const db = await getDatabase();
   const syncQueueRepository = new SyncQueueRepository(db);
 
-  return await syncQueueRepository.getPendingChanges();
+  return await syncQueueRepository.getPendingChanges(userId);
 }
 
 export async function removeFromQueue(id: string): Promise<void> {

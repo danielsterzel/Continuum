@@ -13,6 +13,10 @@ change B:
 - iconUrl: "/icons/scifi.png"
 - version: 1
 
+RESPONSE: - Library description: "Biblioteka filmów science-fiction, głównie cyberpunk i space opera. Filmy do obejrzenia wspólnie z Martą."
+- iconUrl: "/icons/scifi.png"
+- version: 1
+
 expected result:
 - Library description:
   "Biblioteka filmów science-fiction, głównie cyberpunk i space opera.

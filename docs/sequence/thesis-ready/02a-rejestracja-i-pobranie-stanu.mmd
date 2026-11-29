@@ -1,0 +1,41 @@
+sequenceDiagram
+    autonumber
+    actor U as Użytkownik
+    participant A as Aplikacja
+    participant L as Dane lokalne
+    participant S as SyncService
+    participant API as API
+    participant B as Dane serwera
+
+    rect rgb(239, 246, 255)
+        Note over U,B: Logowanie i utworzenie urządzenia
+        U->>A: Logowanie
+        A->>API: POST /user/login
+        API->>B: Weryfikacja danych
+        B-->>API: Dane użytkownika
+        API-->>A: Dane użytkownika
+        A->>L: Zapis użytkownika lokalnego
+        opt Nowe urządzenie
+            U->>A: Nazwa urządzenia
+            A->>L: DeviceRepository.add()
+            A->>L: queueEntityChange<br/>(CREATE Device)
+        end
+    end
+
+    rect rgb(245, 243, 255)
+        Note over S,B: Rejestracja urządzenia i PULL
+        S->>L: getPendingChanges()
+        L-->>S: CREATE Device
+        S->>API: POST /sync/initiate/{userId}
+        API->>B: Rejestracja, SyncChange, wersja +1, COMMIT
+        B-->>API: Zatwierdzono
+        API-->>S: 200 OK
+        S->>L: removeFromQueue(id)
+        S->>L: getPendingChanges()
+        L-->>S: Kolejka pusta
+        S->>API: GET /sync/state/{userId}?device_id=...
+        API->>B: Aktualizacja lastSeen i pobranie stanu
+        B-->>API: Pełny stan z tombstones
+        API-->>S: SyncState
+        S->>L: applySyncState()
+    end

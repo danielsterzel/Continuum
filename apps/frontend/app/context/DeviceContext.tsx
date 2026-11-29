@@ -6,6 +6,7 @@ import { useState, createContext, Dispatch, SetStateAction, useContext, useEffec
 import type { Device } from "@/lib/types/Device";
 import { getDatabase } from "@/lib/db/database";
 import { DeviceRepository } from "@/lib/db/repositories/device_repository";
+import { useUser } from "./UserContext";
 
 type DeviceContextType = {
     device: Device | null;
@@ -17,22 +18,39 @@ export function DeviceProvider({children}: {children : React.ReactNode})
 {
     const [device, setDevice] = useState<Device| null>(null);
     const [loaded, setLoaded] = useState(false);
+    const { user } = useUser();
 
     useEffect(() => {
+        let cancelled = false;
+
         async function loadDevice()
         {
+            setLoaded(false);
+
+            if (!user) {
+                setDevice(null);
+                setLoaded(true);
+                return;
+            }
+
             const db = await getDatabase();
             const repository = new DeviceRepository(db);
 
-            const localDevice = await repository.get();
+            const localDevice = await repository.get(user.id);
 
-            setDevice(localDevice);
-            setLoaded(true);
+            if (!cancelled) {
+                setDevice(localDevice);
+                setLoaded(true);
+            }
 
         }
 
-        loadDevice();
-    }, []);
+        void loadDevice();
+
+        return () => {
+            cancelled = true;
+        };
+    }, [user]);
 
     if(!loaded){
         return null;

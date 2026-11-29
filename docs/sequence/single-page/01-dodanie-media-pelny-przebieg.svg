@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="802" height="1025" viewBox="0 0 802 1025" role="img" aria-label="Diagram sekwencji: 01-dodanie-media-pelny-przebieg">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,4 L0,8 Z" fill="#374151"/></marker>
+    <marker id="arrowRed" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,4 L0,8 Z" fill="#DC2626"/></marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <rect x="16" y="58" width="770" height="138" fill="#EFF6FF"/>
+<rect x="16" y="196" width="770" height="464" fill="#F5F3FF"/>
+<rect x="16" y="660" width="770" height="353" fill="#F0FDF4"/>
+  <line x1="68" y1="48" x2="68" y2="1017" stroke="#2563EB" stroke-width="1.25"/><line x1="198" y1="48" x2="198" y2="1017" stroke="#2563EB" stroke-width="1.25"/><line x1="328" y1="48" x2="328" y2="1017" stroke="#2563EB" stroke-width="1.25"/><line x1="458" y1="48" x2="458" y2="1017" stroke="#2563EB" stroke-width="1.25"/><line x1="588" y1="48" x2="588" y2="1017" stroke="#2563EB" stroke-width="1.25"/><line x1="718" y1="48" x2="718" y2="1017" stroke="#2563EB" stroke-width="1.25"/>
+  <rect x="16" y="8" width="104" height="40" rx="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/><text x="68" y="33" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14.5" font-weight="500" fill="#111827"><tspan x="68" dy="0">Użytkownik</tspan></text><rect x="146" y="8" width="104" height="40" rx="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/><text x="198" y="33" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14.5" font-weight="500" fill="#111827"><tspan x="198" dy="0">Aplikacja</tspan></text><rect x="276" y="8" width="104" height="40" rx="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/><text x="328" y="33" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14.5" font-weight="500" fill="#111827"><tspan x="328" dy="0">Dane lokalne</tspan></text><rect x="406" y="8" width="104" height="40" rx="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/><text x="458" y="33" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14.5" font-weight="500" fill="#111827"><tspan x="458" dy="0">SyncService</tspan></text><rect x="536" y="8" width="104" height="40" rx="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/><text x="588" y="33" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14.5" font-weight="500" fill="#111827"><tspan x="588" dy="0">API</tspan></text><rect x="666" y="8" width="104" height="40" rx="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/><text x="718" y="33" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14.5" font-weight="500" fill="#111827"><tspan x="718" dy="0">Dane serwera</tspan></text>
+  <rect x="286" y="62" width="230" height="23" rx="2" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+<text x="401" y="78" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="500" fill="#111827"><tspan x="401" dy="0">Zapis lokalny</tspan></text>
+<line x1="79" y1="107" x2="190" y2="107" stroke="#374151" stroke-width="1.5"  marker-end="url(#arrow)"/>
+<text x="133" y="101" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#111827"><tspan x="133" dy="0">Dodanie pliku</tspan></text>
+<circle cx="68" cy="107" r="10" fill="#374151"/>
+<text x="68" y="110.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="500" fill="#FFFFFF"><tspan x="68" dy="0">1</tspan></text>
+<line x1="209" y1="132" x2="320" y2="132" stroke="#374151" stroke-width="1.5"  marker-end="url(#arrow)"/>
+<text x="263" y="126" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#111827"><tspan x="263" dy="0">saveLocalFile() i zapis Media</tspan></text>
+<circle cx="198" cy="132" r="10" fill="#374151"/>
+<text x="198" y="135.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="500" fill="#FFFFFF"><tspan x="198" dy="0">2</tspan></text>
+<line x1="209" y1="157" x2="320" y2="157" stroke="#374151" stroke-width="1.5"  marker-end="url(#arrow)"/>
+<text x="263" y="151" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#111827"><tspan x="263" dy="0">queueEntityChange(CREATE)</tspan></text>
+<circle cx="198" cy="157" r="10" fill="#374151"/>
+<text x="198" y="160.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="500" fill="#FFFFFF"><tspan x="198" dy="0">3</tspan></text>
+<line x1="317" y1="182" x2="206" y2="182" stroke="#374151" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="263" y="176" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#111827"><tspan x="263" dy="0">Operacja zakończona</tspan></text>
+<circle cx="328" cy="182" r="10" fill="#374151"/>
+<text x="328" y="185.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="500" fill="#FFFFFF"><tspan x="328" dy="0">4</tspan></text>
+<rect x="286" y="200" width="230" height="23" rx="2" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+<text x="401" y="216" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="500" fill="#111827"><tspan x="401" dy="0">PUSH metadanych i plików</tspan></text>
+<line x1="447" y1="245" x2="336" y2="245" stroke="#374151" stroke-width="1.5"  marker-end="url(#arrow)"/>
+<text x="393" y="239" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#111827"><tspan x="393" dy="0">getPendingChanges()</tspan></text>
+<circle cx="458" cy="245" r="10" fill="#374151"/>
+<text x="458" y="248.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="500" fill="#FFFFFF"><tspan x="458" dy="0">5</tspan></text>
+<line x1="339" y1="270" x2="450" y2="270" stroke="#374151" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="393" y="264" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#111827"><tspan x="393" dy="0">Paczka (maks. 20 zmian)</tspan></text>
+<circle cx="328" cy="270" r="10" fill="#374151"/>
+<text x="328" y="273.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="500" fill="#FFFFFF"><tspan x="328" dy="0">6</tspan></text>
+<line x1="469" y1="295" x2="580" y2="295" stroke="#374151" stroke-width="1.5"  marker-end="url(#arrow)"/>
+<text x="523" y="289" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#111827"><tspan x="523" dy="0">POST /sync/initiate/{userId}</tspan></text>
+<circle cx="458" cy="295" r="10" fill="#374151"/>
+<text x="458" y="298.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="500" fill="#FFFFFF"><tspan x="458" dy="0">7</tspan></text>
+<line x1="599" y1="320" x2="710" y2="320" stroke="#374151" stroke-width="1.5"  marker-end="url(#arrow)"/>
+<text x="653" y="314" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#111827"><tspan x="653" dy="0">Resolvery, sync_changes i COMMIT</tspan></text>
+<circle cx="588" cy="320" r="10" fill="#374151"/>
+<text x="588" y="323.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="500" fill="#FFFFFF"><tspan x="588" dy="0">8</tspan></text>
+<line x1="707" y1="345" x2="596" y2="345" stroke="#374151" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="653" y="339" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#111827"><tspan x="653" dy="0">Zatwierdzono</tspan></text>
+<circle cx="718" cy="345" r="10" fill="#374151"/>
+<text x="718" y="348.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="500" fill="#FFFFFF"><tspan x="718" dy="0">9</tspan></text>
+<line x1="577" y1="370" x2="466" y2="370" stroke="#374151" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="523" y="364" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#111827"><tspan x="523" dy="0">200 OK</tspan></text>
+<circle cx="588" cy="370" r="10" fill="#374151"/>
+<text x="588" y="373.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="500" fill="#FFFFFF"><tspan x="588" dy="0">10</tspan></text>
+<rect x="21" y="377" width="760" height="192" rx="3" fill="none" stroke="#7C3AED" stroke-width="1.25" stroke-dasharray="4 3"/>
+<rect x="21" y="377" width="42" height="20" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.25"/>
+<text x="42" y="391" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="500" fill="#111827"><tspan x="42" dy="0">loop</tspan></text>
+<text x="776" y="391" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="500" fill="#111827"><tspan x="776" dy="0">Media CREATE/UPDATE, gdy hasLaterEntityChange() = false</tspan></text>
+<line x1="447" y1="417" x2="336" y2="417" stroke="#374151" stroke-width="1.5"  marker-end="url(#arrow)"/>
+<text x="393" y="411" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#111827"><tspan x="393" dy="0">getFullFile(filepath)</tspan></text>
+<circle cx="458" cy="417" r="10" fill="#374151"/>
+<text x="458" y="420.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="500" fill="#FFFFFF"><tspan x="458" dy="0">11</tspan></text>
+<line x1="339" y1="442" x2="450" y2="442" stroke="#374151" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="393" y="436" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#111827"><tspan x="393" dy="0">Blob pliku</tspan></text>
+<circle cx="328" cy="442" r="10" fill="#374151"/>
+<text x="328" y="445.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="500" fill="#FFFFFF"><tspan x="328" dy="0">12</tspan></text>
+<line x1="469" y1="467" x2="580" y2="467" stroke="#374151" stroke-width="1.5"  marker-end="url(#arrow)"/>
+<text x="523" y="461" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#111827"><tspan x="523" dy="0">POST /sync/media/file/</tspan></text>
+<circle cx="458" cy="467" r="10" fill="#374151"/>
+<text x="458" y="470.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="500" fill="#FFFFFF"><tspan x="458" dy="0">13</tspan></text>
+<line x1="599" y1="505" x2="710" y2="505" stroke="#374151" stroke-width="1.5"  marker-end="url(#arrow)"/>
+<text x="653" y="486" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#111827"><tspan x="653" dy="0">Walidacja i zapis</tspan><tspan x="653" dy="14">{userId}/{path}</tspan></text>
+<circle cx="588" cy="505" r="10" fill="#374151"/>
+<text x="588" y="508.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="500" fill="#FFFFFF"><tspan x="588" dy="0">14</tspan></text>
+<line x1="707" y1="530" x2="596" y2="530" stroke="#374151" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="653" y="524" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#111827"><tspan x="653" dy="0">Plik zapisany</tspan></text>
+<circle cx="718" cy="530" r="10" fill="#374151"/>
+<text x="718" y="533.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="500" fill="#FFFFFF"><tspan x="718" dy="0">15</tspan></text>
+<line x1="577" y1="555" x2="466" y2="555" stroke="#374151" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="523" y="549" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#111827"><tspan x="523" dy="0">200 OK</tspan></text>
+<circle cx="588" cy="555" r="10" fill="#374151"/>
+<text x="588" y="558.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="500" fill="#FFFFFF"><tspan x="588" dy="0">16</tspan></text>
+<rect x="280.3" y="573" width="241.39999999999998" height="22" rx="3" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+<text x="401" y="589" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="500" fill="#111827"><tspan x="401" dy="0">Dopiero po powodzeniu całej paczki</tspan></text>
+<rect x="21" y="599" width="760" height="54" rx="3" fill="none" stroke="#7C3AED" stroke-width="1.25" stroke-dasharray="4 3"/>
+<rect x="21" y="599" width="42" height="20" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.25"/>
+<text x="42" y="613" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="500" fill="#111827"><tspan x="42" dy="0">loop</tspan></text>
+<text x="776" y="613" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="500" fill="#111827"><tspan x="776" dy="0">Każdy wpis wysłanej paczki</tspan></text>
+<line x1="447" y1="639" x2="336" y2="639" stroke="#374151" stroke-width="1.5"  marker-end="url(#arrow)"/>
+<text x="393" y="633" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#111827"><tspan x="393" dy="0">removeFromQueue(id)</tspan></text>
+<circle cx="458" cy="639" r="10" fill="#374151"/>
+<text x="458" y="642.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="500" fill="#FFFFFF"><tspan x="458" dy="0">17</tspan></text>
+<rect x="286" y="664" width="230" height="23" rx="2" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+<text x="401" y="680" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="500" fill="#111827"><tspan x="401" dy="0">Uzgodnienie stanu</tspan></text>
+<line x1="447" y1="709" x2="336" y2="709" stroke="#374151" stroke-width="1.5"  marker-end="url(#arrow)"/>
+<text x="393" y="703" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#111827"><tspan x="393" dy="0">getPendingChanges()</tspan></text>
+<circle cx="458" cy="709" r="10" fill="#374151"/>
+<text x="458" y="712.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="500" fill="#FFFFFF"><tspan x="458" dy="0">18</tspan></text>
+<line x1="339" y1="734" x2="450" y2="734" stroke="#374151" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="393" y="728" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#111827"><tspan x="393" dy="0">Pozostałe zmiany</tspan></text>
+<circle cx="328" cy="734" r="10" fill="#374151"/>
+<text x="328" y="737.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="500" fill="#FFFFFF"><tspan x="328" dy="0">19</tspan></text>
+<rect x="21" y="741" width="760" height="265" rx="3" fill="none" stroke="#7C3AED" stroke-width="1.25" stroke-dasharray="4 3"/>
+<rect x="21" y="741" width="42" height="20" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.25"/>
+<text x="42" y="755" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="500" fill="#111827"><tspan x="42" dy="0">alt</tspan></text>
+<text x="776" y="777" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="500" fill="#111827"><tspan x="776" dy="0">[Kolejka zawiera zmiany]</tspan></text>
+<path d="M 458 789 H 493 V 799 H 467" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="498" y="793" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#111827"><tspan x="498" dy="0">Zakończenie bieżącego cyklu</tspan></text>
+<circle cx="458" cy="799" r="10" fill="#374151"/>
+<text x="458" y="802.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="500" fill="#FFFFFF"><tspan x="458" dy="0">20</tspan></text>
+<line x1="21" y1="806" x2="781" y2="806" stroke="#7C3AED" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="776" y="820" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="500" fill="#111827"><tspan x="776" dy="0">[Kolejka jest pusta]</tspan></text>
+<line x1="469" y1="855" x2="580" y2="855" stroke="#374151" stroke-width="1.5"  marker-end="url(#arrow)"/>
+<text x="523" y="836" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#111827"><tspan x="523" dy="0">GET /sync/state/{userId}</tspan><tspan x="523" dy="14">?device_id=...</tspan></text>
+<circle cx="458" cy="855" r="10" fill="#374151"/>
+<text x="458" y="858.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="500" fill="#FFFFFF"><tspan x="458" dy="0">21</tspan></text>
+<line x1="599" y1="893" x2="710" y2="893" stroke="#374151" stroke-width="1.5"  marker-end="url(#arrow)"/>
+<text x="653" y="874" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#111827"><tspan x="653" dy="0">Aktualizacja lastSeen</tspan><tspan x="653" dy="14">i pobranie stanu</tspan></text>
+<circle cx="588" cy="893" r="10" fill="#374151"/>
+<text x="588" y="896.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="500" fill="#FFFFFF"><tspan x="588" dy="0">22</tspan></text>
+<line x1="707" y1="918" x2="596" y2="918" stroke="#374151" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="653" y="912" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#111827"><tspan x="653" dy="0">Encje i tombstones</tspan></text>
+<circle cx="718" cy="918" r="10" fill="#374151"/>
+<text x="718" y="921.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="500" fill="#FFFFFF"><tspan x="718" dy="0">23</tspan></text>
+<line x1="577" y1="943" x2="466" y2="943" stroke="#374151" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="523" y="937" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#111827"><tspan x="523" dy="0">SyncState</tspan></text>
+<circle cx="588" cy="943" r="10" fill="#374151"/>
+<text x="588" y="946.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="500" fill="#FFFFFF"><tspan x="588" dy="0">24</tspan></text>
+<line x1="447" y1="968" x2="336" y2="968" stroke="#374151" stroke-width="1.5"  marker-end="url(#arrow)"/>
+<text x="393" y="962" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#111827"><tspan x="393" dy="0">applySyncState()</tspan></text>
+<circle cx="458" cy="968" r="10" fill="#374151"/>
+<text x="458" y="971.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="500" fill="#FFFFFF"><tspan x="458" dy="0">25</tspan></text>
+<line x1="339" y1="993" x2="450" y2="993" stroke="#374151" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="393" y="987" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#111827"><tspan x="393" dy="0">Stan zaktualizowany</tspan></text>
+<circle cx="328" cy="993" r="10" fill="#374151"/>
+<text x="328" y="996.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="500" fill="#FFFFFF"><tspan x="328" dy="0">26</tspan></text>
+</svg>

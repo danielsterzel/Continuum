@@ -20,6 +20,7 @@ import { useDevice } from "../context/DeviceContext";
 import { getDatabase } from "@/lib/db/database";
 import { LocalUserRepository } from "@/lib/db/repositories/local_user.repository";
 import { UserRepository } from "@/lib/db/repositories/user_repository";
+import { DeviceRepository } from "@/lib/db/repositories/device_repository";
 import type { UserLogin, User } from "@/lib/types/User";
 
 export default function Login() {
@@ -29,7 +30,7 @@ export default function Login() {
   const [error, setError] = useState<string | null>(null);
 
   const { user, setUser } = useUser();
-  const { device } = useDevice();
+  const { device, setDevice } = useDevice();
 
 
   async function createIfExistsOnRemoteNotLocaly(user: User)
@@ -37,11 +38,14 @@ export default function Login() {
     const db = await getDatabase();
     const userRepository = new UserRepository(db);
     const localUserRepository = new LocalUserRepository(db);
+    const deviceRepository = new DeviceRepository(db);
 
     const userExistsLocally = await userRepository.getById(user.id);
     if(!userExistsLocally) await userRepository.add(user);
 
     await localUserRepository.set(user.id);
+
+    return deviceRepository.get(user.id);
   }
 
   useEffect(() => {
@@ -75,8 +79,9 @@ export default function Login() {
 
       const loggedInUser = await loginUser(request);
 
-      await createIfExistsOnRemoteNotLocaly(loggedInUser);
+      const localDevice = await createIfExistsOnRemoteNotLocaly(loggedInUser);
 
+      setDevice(localDevice);
       setUser(loggedInUser);
 
     } 

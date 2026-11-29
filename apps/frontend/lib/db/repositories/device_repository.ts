@@ -70,13 +70,18 @@ export class DeviceRepository {
     await persistDatabase();
   }
 
-  async get(): Promise<Device | null> {
-    const result = await this.db.query(`
+  async get(userId: string): Promise<Device | null> {
+    const result = await this.db.query(
+      `
       SELECT *
       FROM devices
-      WHERE deleted_at IS NULL
+      WHERE user_id = ?
+        AND deleted_at IS NULL
+      ORDER BY updated_at DESC
       LIMIT 1;
-    `);
+    `,
+      [userId],
+    );
 
     const row = result.values?.[0];
 

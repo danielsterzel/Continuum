@@ -1,0 +1,20 @@
+sequenceDiagram
+    autonumber
+    participant S as SyncService
+    participant L as Dane lokalne
+    participant API as API
+    participant B as Dane serwera
+
+    Note over S,B: Kontynuacja po wysłaniu paczki
+    S->>L: getPendingChanges()
+    L-->>S: Pozostałe zmiany
+    alt Kolejka zawiera zmiany
+        Note over S,L: Zakończenie bieżącego cyklu
+    else Kolejka jest pusta
+        S->>API: GET /sync/state/{userId}?device_id=...
+        API->>B: Aktualizacja lastSeen i pobranie stanu
+        B-->>API: Encje i tombstones
+        API-->>S: SyncState
+        S->>L: applySyncState()
+        L-->>S: Stan zaktualizowany
+    end
