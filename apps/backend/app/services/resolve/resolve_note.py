@@ -99,10 +99,9 @@ class ResolveNote(ResolveBase[NoteRepository]):
 
                     # state - wysylamy caly stan (nie ma zadnych operacji)
                     # operation - per operacja
-                    #  semi hybrid state-operation-based CRDT
 
                     elif field == "content":
-                        # MultiValue Preserver - moj wlasny typ CRDT bazujacy na MVR
+                        # MultiValue Preserver - wlasna regula inspirowana MVR
 
                         if saved_entity.content == payload_parsed.content:
                             continue
@@ -115,7 +114,6 @@ class ResolveNote(ResolveBase[NoteRepository]):
                         )
 
                         # uuid5 used for deterministic id
-                        # needed for idempotency -> needed for CRDT
                         conflict_id = uuid5(change.entity_id, str(change.id))
 
                         payload_parsed.id = conflict_id

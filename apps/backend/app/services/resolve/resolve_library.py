@@ -100,7 +100,6 @@ class ResolveLibrary(ResolveBase[LibraryRepository]):
                                 **{field: new_value},
                             )
 
-                    # potencjalnie nie jest to w pelni crdt poniewaz
                     # niekoniecznie (A u B) u C = A u (B u C)
                     # rozwiazanie to moze byc np set textu w bazie danych
                     # set oczywiscie jako ARRAY ktore przed zapisem
